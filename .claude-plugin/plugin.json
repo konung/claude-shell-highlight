@@ -1,0 +1,9 @@
+{
+  "name": "shell-highlight",
+  "version": "0.1.0",
+  "description": "Syntax-highlights the shell commands in Claude Code's transcript: colored bash in a clean block with the command's description as its title.",
+  "author": { "name": "Nick Gorbikoff" },
+  "license": "MIT",
+  "repository": "https://github.com/konung/claude-shell-highlight",
+  "keywords": ["bash", "syntax-highlighting", "terminal", "mod"]
+}

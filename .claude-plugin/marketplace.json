@@ -1,0 +1,12 @@
+{
+  "name": "claude-shell-highlight",
+  "owner": { "name": "Nick Gorbikoff" },
+  "metadata": { "description": "Colored bash for the shell commands in Claude Code's transcript." },
+  "plugins": [
+    {
+      "name": "shell-highlight",
+      "source": "./",
+      "description": "Syntax-highlights the shell commands in Claude Code's transcript."
+    }
+  ]
+}
