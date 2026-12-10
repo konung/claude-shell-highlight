@@ -1,4 +1,5 @@
 import type { Register } from 'claude-code'
+import { shouldUnfold } from './fold'
 import { format } from './format'
 import { splitHeredocs } from './segments'
 
@@ -10,12 +11,11 @@ function commandOf(input: unknown): string | undefined {
 
 export const register: Register = on => {
   // The transcript folds shell commands into one count line ("ran 2 shell
-  // commands"), so no ToolUse row exists for them. Unfold any group that holds
-  // a Bash call; each call then draws as a ToolUse row, coloured below.
-  on('ui.render', { component: 'ToolGroup' }, ($, e, next) => {
-    const hasBash = e.props.calls.some(call => call.tool === 'Bash')
-    return next(hasBash ? { ...e, props: { ...e.props, isExpanded: true } } : e)
-  })
+  // commands"), so no ToolUse row exists for them. Unfold a group of short
+  // commands; each call then draws as a ToolUse row, coloured below.
+  on('ui.render', { component: 'ToolGroup' }, ($, e, next) =>
+    next(shouldUnfold(e.props.calls) ? { ...e, props: { ...e.props, isExpanded: true } } : e),
+  )
 
   // The permission prompt draws the command in plain text. Colour it here, above
   // the host's own prompt, which still carries the question and its options.

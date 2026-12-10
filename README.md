@@ -34,7 +34,7 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 
 ## What it does
 
-- Unfolds the transcript's "Ran N shell commands" lines when they hold a Bash call, so each call gets its own row.
+- Unfolds the transcript's "Ran N shell commands" lines when every command in them is short (three lines and 200 characters at most), so each call gets its own row. A line holding a script stays folded until you open it.
 - Draws each Bash call as a dim title (the call's description, else "Bash"), then the command as highlighted bash behind a rule on the left. A long command wraps under the rule instead of running into the next row. A call that is running or failed says so after the title.
 - Indents the command with [`shfmt`](https://github.com/mvdan/sh) when it is installed (`brew install shfmt`). Without it, or on a command it cannot parse, the command shows as written. `shfmt` keeps your line breaks, and may respell a construct (backticks become `$( )`). Only the drawing changes, never what runs.
 - Colors a heredoc body in its own language, told by the delimiter (`<<'RUBY'`), the file written to (`> app.rb`) or the program reading it (`python3 <<EOF`).
@@ -45,7 +45,7 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 
 **Does it work with fish or zsh?** Yes. The mod only draws the command text of Claude's Bash tool. It runs `shfmt` on that text and nothing else, and your interactive shell does not matter. A command written in fish syntax (`set -x`, `end`) is colored as bash, so a few words may look off.
 
-**Why do the other calls in a group show up too?** The transcript folds reads, searches and shell commands into one line. The mod unfolds any group that holds a Bash call, and the other calls in it come out with it.
+**Why do the other calls in a group show up too?** The transcript folds reads, searches and shell commands into one line. The mod unfolds a group of short commands as a whole, and the other calls in it come out with it.
 
 **The permission dialog still prints the command in plain text.** That dialog belongs to the engine and a mod can add to it but not change it. The colored row above it is the same command.
 
