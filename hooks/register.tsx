@@ -1,4 +1,6 @@
 import type { Register } from 'claude-code'
+import { format } from './format'
+import { splitHeredocs } from './segments'
 
 // Bash input is typed `unknown` on every render site; read only what we draw.
 function commandOf(input: unknown): string | undefined {
@@ -27,10 +29,13 @@ export const register: Register = on => {
     }
 
     const { Box, Code } = $.ui.resolve(e)
+    const segments = splitHeredocs(await format($, command))
     return (
       <Box flexDirection="column">
-        <Box borderStyle="quote" borderDimColor paddingLeft={1}>
-          <Code source={command} language="bash" wrap="wrap" />
+        <Box flexDirection="column" borderStyle="quote" borderDimColor paddingLeft={1}>
+          {segments.map(segment => (
+            <Code {...segment} wrap="wrap" />
+          ))}
         </Box>
         {await next(e)}
       </Box>
@@ -47,6 +52,7 @@ export const register: Register = on => {
     const description = (e.props.input as { description?: unknown }).description
     const title = typeof description === 'string' && description !== '' ? description : 'Bash'
     const state = e.props.isRunning ? ' · running' : e.props.isErrored ? ' · failed' : ''
+    const segments = splitHeredocs(await format($, command))
 
     // A quote rule on the left keeps a wrapped command grouped under its title.
     return (
@@ -55,8 +61,10 @@ export const register: Register = on => {
           {title}
           {state}
         </Text>
-        <Box borderStyle="quote" borderDimColor paddingLeft={1}>
-          <Code source={command} language="bash" wrap="wrap" />
+        <Box flexDirection="column" borderStyle="quote" borderDimColor paddingLeft={1}>
+          {segments.map(segment => (
+            <Code {...segment} wrap="wrap" />
+          ))}
         </Box>
       </Box>
     )
