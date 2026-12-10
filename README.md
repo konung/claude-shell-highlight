@@ -38,7 +38,7 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 - Draws each Bash call as a dim title (the call's description, else "Bash"), then the command as highlighted bash behind a rule on the left. A long command wraps under the rule instead of running into the next row. A call that is running or failed says so after the title.
 - Indents the command with [`shfmt`](https://github.com/mvdan/sh) when it is installed (`brew install shfmt`). Without it, or on a command it cannot parse, the command shows as written. `shfmt` keeps your line breaks, and may respell a construct (backticks become `$( )`). Only the drawing changes, never what runs.
 - Colors a heredoc body in its own language, told by the delimiter (`<<'RUBY'`), the file written to (`> app.rb`) or the program reading it (`python3 <<EOF`).
-- Draws the same block above the permission prompt.
+- Draws the command above the permission prompt too, exactly as written: colored, never reformatted.
 - Leaves every other tool, and every message, as it was.
 
 ## Questions

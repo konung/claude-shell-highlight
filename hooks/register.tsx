@@ -29,7 +29,8 @@ export const register: Register = on => {
     }
 
     const { Box, Code } = $.ui.resolve(e)
-    const segments = splitHeredocs(await format($, command))
+    // What is being approved is shown as written: colour, but no reformatting.
+    const segments = splitHeredocs(command)
     return (
       <Box flexDirection="column">
         <Box flexDirection="column" borderStyle="quote" borderDimColor paddingLeft={1}>
