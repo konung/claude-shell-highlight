@@ -15,6 +15,28 @@ export const register: Register = on => {
     return next(hasBash ? { ...e, props: { ...e.props, isExpanded: true } } : e)
   })
 
+  // The permission prompt draws the command in plain text. Colour it here, above
+  // the host's own prompt, which still carries the question and its options.
+  // shortcut: the host's plain copy of the command stays below, because the
+  // engine makes the asked call read-only and Ask must be drawn by exactly one
+  // host node; remove this once the host lets a mod replace that part.
+  on('ui.render', { component: 'Ask' }, async ($, e, next) => {
+    const command = e.props.tool === 'Bash' ? commandOf(e.props.input) : undefined
+    if (command === undefined) {
+      return next(e)
+    }
+
+    const { Box, Code } = $.ui.resolve(e)
+    return (
+      <Box flexDirection="column">
+        <Box borderStyle="quote" borderDimColor paddingLeft={1}>
+          <Code source={command} language="bash" wrap="wrap" />
+        </Box>
+        {await next(e)}
+      </Box>
+    )
+  })
+
   on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
     const command = e.props.tool === 'Bash' ? commandOf(e.props.input) : undefined
     if (command === undefined) {
